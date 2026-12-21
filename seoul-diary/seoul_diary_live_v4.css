@@ -1,0 +1,1053 @@
+/* ==========================================================================
+   Roaming｜Seoul Diary・首爾日和 — 橫幅版＋內文字體放大 本機預覽樣式（2026-12-22）
+   僅供本機預覽；尚未上線，正式站仍為 2026-12-21 的 2×2 版。
+   本版改動：
+     1) 首頁 #seoul-diary 與 /pages/seoul-diary 由 2×2 小縮圖改為「單欄雜誌橫幅」
+        （16:10 氛圍橫幅原圖、極細邊框、文字在照片外全置中）
+     2) 單篇內文字級放大：電腦正文 16px／行高 2.1、引句 19px；
+        手機正文 14px／行高 2.05、引句 16.5px
+   色票：米白 #F4F2EE／紙白 #FFFDFB／淡粉杏 #F4ECE6・#D9BCB0／
+         淺咖 #8F7D72／深可可 #3E3530／勃根地 #7A2E34（僅箭頭等極少量點綴）
+   鐵則：零紅字・文字絕不壓在照片上・照片 100% 原圖（無遮罩、無濾鏡）
+   ========================================================================== */
+
+@font-face {
+  font-family: 'SD Serif';
+  src: url('fonts/sd_cormorant_v4.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SD Serif';
+  src: url('fonts/sd_cormorant_italic_v4.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SD Sans';
+  src: url('fonts/sd_montserrat_v4.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SD TC';
+  src: url('fonts/sd_notosanstc_v4.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SD Song';
+  src: url('fonts/sd_notoseriftc_light_v4.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --sd-bg: #F4F2EE;
+  --sd-paper: #FFFDFB;
+  --sd-ink: #3E3530;
+  --sd-body: #4E433C;
+  --sd-muted: #8F7D72;
+  --sd-soft: #9C8D82;
+  --sd-line: #E7DDD3;
+  --sd-blush: #F4ECE6;
+  --sd-apricot: #D9BCB0;
+  --sd-wine: #7A2E34;
+}
+
+.sd-section,
+.sd-article-page {
+  background: var(--sd-bg);
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.sd-section *,
+.sd-article-page * { box-sizing: border-box; }
+
+/* ====================== 首頁中下段：Seoul Diary 單欄橫幅精選 ====================== */
+
+.sd-section {
+  width: 100%;
+  padding: 56px 24px 60px;
+}
+.sd-journal {
+  max-width: 1040px;
+  margin: 0 auto;
+  background: var(--sd-paper);
+  border: 1px solid var(--sd-line);
+  border-radius: 20px;
+  padding: 54px 56px 44px;
+}
+
+.sd-masthead { text-align: center; }
+
+.sd-eyebrow {
+  margin: 0 0 10px;
+  padding-left: .30em;
+  font-family: 'SD Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: .30em;
+  color: #6E6159;
+  text-transform: uppercase;
+}
+
+.sd-title {
+  margin: 0 0 14px;
+  font-family: 'SD Serif', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 1.05;
+  letter-spacing: .005em;
+  color: var(--sd-ink);
+  text-transform: none;
+}
+
+.sd-sub {
+  margin: 0;
+  font-family: 'SD TC', 'Noto Sans TC', 'PingFang TC', sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.6;
+  letter-spacing: .06em;
+  color: #463C36;
+  text-transform: none;
+}
+.sd-sub .sd-nari {
+  font-family: 'SD Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.16em;
+  letter-spacing: .02em;
+}
+
+.sd-tagline {
+  margin: 9px 0 0;
+  font-family: 'SD TC', 'Noto Sans TC', 'PingFang TC', sans-serif;
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 1.6;
+  letter-spacing: .10em;
+  color: var(--sd-muted);
+  text-transform: none;
+}
+
+.sd-tagline-en {
+  margin: 5px 0 0;
+  font-family: 'SD Serif', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: .045em;
+  color: var(--sd-muted);
+  text-transform: none;
+}
+
+/* 單欄橫幅清單（首頁與專欄頁共用） */
+.sd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 72px;
+  margin-top: 46px;
+}
+
+/* 雜誌橫幅卡：寬版原圖在上、文字全部置中放在照片外的留白 */
+.sd-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+  text-align: center;
+}
+.sd-card:focus-visible .sd-photo { outline: 2px solid var(--sd-muted); outline-offset: 4px; }
+
+.sd-photo {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  border: 1px solid var(--sd-line); /* 極細邊框，讓淺色原圖在紙白底上有邊界 */
+  overflow: hidden;
+  background: var(--sd-blush);
+}
+.sd-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  border: 0;
+  /* 照片原圖：不加遮罩、不加濾鏡 */
+}
+
+.sd-meta {
+  margin: 22px 0 0;
+  font-family: 'SD Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .14em;
+  color: var(--sd-soft);
+}
+
+.sd-cardtitle {
+  margin: 10px 0 0;
+  font-family: 'SD Song', 'Noto Serif TC', serif;
+  font-weight: 300; /* 細明體／細宋體，不要 600/700 粗體 */
+  font-size: 30px;
+  line-height: 1.55;
+  letter-spacing: .06em;
+  color: var(--sd-ink);
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.sd-excerpt {
+  margin: 10px 0 0;
+  font-family: 'SD TC', 'Noto Sans TC', 'PingFang TC', sans-serif;
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 1.9;
+  letter-spacing: .04em;
+  color: #6B5B52;
+  text-wrap: balance;
+}
+
+.sd-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding-left: .28em; /* 抵銷字距尾端的空白，讓視覺置中 */
+  font-family: 'SD Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .28em;
+  color: var(--sd-muted);
+  text-transform: uppercase;
+  transition: color .25s ease;
+}
+.sd-read-arrow {
+  display: inline-block;
+  font-family: 'SD Serif', Georgia, serif;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--sd-wine);
+  transition: transform .25s ease;
+}
+.sd-card:hover .sd-read { color: var(--sd-ink); }
+.sd-card:hover .sd-read-arrow { transform: translateX(3px); }
+
+.sd-foot {
+  margin-top: 56px;
+  padding-top: 30px;
+  border-top: 1px solid var(--sd-line);
+  text-align: center;
+}
+
+.sd-more {
+  display: inline-block;
+  padding: 6px 10px;
+  font-family: 'SD Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .28em;
+  color: var(--sd-ink);
+  text-decoration: none;
+  text-transform: uppercase;
+  outline: none;
+}
+.sd-more:hover { color: var(--sd-wine); }
+.sd-more:focus-visible { outline: 1px dashed var(--sd-muted); outline-offset: 3px; }
+.sd-more .sd-arrow {
+  display: inline-block;
+  margin-left: 10px;
+  font-family: 'SD Serif', Georgia, serif;
+  font-size: 1.5em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--sd-wine);
+  transform: translateY(2px);
+}
+
+.sd-sign {
+  margin: 16px 0 0;
+  font-family: 'SD Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  color: var(--sd-muted);
+}
+
+/* 預覽用註記（正式上線不顯示） */
+.sd-demo-note {
+  max-width: 1040px;
+  margin: 16px auto 0;
+  padding: 0 6px;
+  font-family: 'SD TC', 'Noto Sans TC', sans-serif;
+  font-weight: 300;
+  font-size: 11.5px;
+  line-height: 1.7;
+  letter-spacing: .04em;
+  color: #A79A90;
+  text-align: center;
+}
+
+/* ====================== 獨立專欄頁 /pages/seoul-diary ====================== */
+
+.sd-colbar {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 22px 6px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'SD Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--sd-muted);
+}
+.sd-colbar a { color: var(--sd-muted); text-decoration: none; }
+.sd-colbar a:hover { color: var(--sd-ink); }
+.sd-colbar .sd-colbrand {
+  font-family: 'SD Serif', Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: var(--sd-ink);
+}
+
+.sd-intro {
+  max-width: 500px;
+  margin: 26px auto 0;
+  text-align: center;
+  font-family: 'SD Song', 'Noto Serif TC', serif;
+  font-weight: 300;
+  font-size: 13.5px;
+  line-height: 2.05;
+  letter-spacing: .06em;
+  color: #6F6259;
+}
+
+.sd-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 10px;
+  margin: 30px auto 0;
+  padding: 0 0 4px;
+}
+.sd-chip {
+  appearance: none;
+  border: 1px solid var(--sd-line);
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 18px 9px;
+  font-family: 'SD TC', 'Noto Sans TC', sans-serif;
+  font-weight: 300;
+  font-size: 12.5px;
+  letter-spacing: .08em;
+  color: #7A6C62;
+  cursor: pointer;
+  transition: border-color .25s ease, color .25s ease, background .25s ease;
+}
+.sd-chip:hover { border-color: var(--sd-apricot); color: var(--sd-ink); }
+.sd-chip.is-active {
+  background: var(--sd-blush);
+  border-color: var(--sd-apricot);
+  color: var(--sd-ink);
+  font-weight: 400;
+}
+.sd-chip:focus-visible { outline: 1px dashed var(--sd-muted); outline-offset: 3px; }
+
+.sd-grid--column { margin-top: 40px; }
+.sd-card[hidden] { display: none; }
+
+.sd-cat { display: block; margin-top: 2px; color: var(--sd-soft); }
+.sd-cat::before { content: none; } /* 無標點：分類另起一行，不加油分隔點 */
+
+.sd-empty {
+  margin: 36px auto 6px;
+  text-align: center;
+  font-family: 'SD Song', 'Noto Serif TC', serif;
+  font-weight: 300;
+  font-size: 13.5px;
+  line-height: 2.05;
+  letter-spacing: .06em;
+  color: var(--sd-muted);
+}
+
+/* 小小提示（點到尚無內頁的卡片時） */
+.sd-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 12px);
+  max-width: calc(100vw - 36px);
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: rgba(62, 53, 48, .92);
+  color: #FFFDFB;
+  font-family: 'SD TC', 'Noto Sans TC', sans-serif;
+  font-weight: 300;
+  font-size: 12.5px;
+  letter-spacing: .05em;
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+  z-index: 40;
+  white-space: nowrap;
+}
+.sd-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ====================== 單篇日誌內頁 ====================== */
+
+.sd-article-page { padding: 44px 24px 64px; }
+
+.sd-sheet {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--sd-paper);
+  border: 1px solid var(--sd-line);
+  border-radius: 20px;
+  padding: 34px 76px 58px;
+}
+
+.sd-art-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: 'SD Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--sd-muted);
+}
+.sd-art-nav a { color: var(--sd-muted); text-decoration: none; }
+.sd-art-nav a:hover { color: var(--sd-ink); }
+.sd-art-brand {
+  font-family: 'SD Serif', Georgia, serif !important;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: var(--sd-ink) !important;
+}
+
+.sd-art-head {
+  max-width: 660px;
+  margin: 48px auto 0;
+  text-align: center;
+}
+.sd-art-meta {
+  margin: 0;
+  font-family: 'SD Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: .16em;
+  color: var(--sd-soft);
+  text-transform: uppercase;
+}
+.sd-br-m { display: none; }
+.sd-art-title {
+  margin: 20px 0 0;
+  font-family: 'SD Song', 'Noto Serif TC', serif;
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 1.6;
+  letter-spacing: .06em;
+  color: var(--sd-ink);
+  text-wrap: balance;
+}
+.sd-art-lead {
+  margin: 14px 0 0;
+  font-family: 'SD Song', 'Noto Serif TC', serif;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.95;
+  letter-spacing: .07em;
+  color: var(--sd-muted);
+}
+
+.sd-art-hero {
+  max-width: 500px;
+  margin: 44px auto 0;
+}
+.sd-art-hero img,
+.sd-art-mid img,
+.sd-art-wide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 0;
+}
+.sd-art-cap {
+  margin: 13px 0 0;
+  text-align: center;
+  font-family: 'SD TC', 'Noto Sans TC', sans-serif;
+  font-weight: 300;
+  font-size: 12.5px;
+  line-height: 1.7;
+  letter-spacing: .06em;
+  color: var(--sd-soft);
+}
+
+/* 單篇正文：電腦 16px／行高 2.1（2026-12-22 放大；原 14.5px） */
+.sd-prose {
+  max-width: 520px;
+  margin: 54px auto 0;
+  text-align: center; /* 窄欄居中詩意排版 */
+  font-family: 'SD Song', 'Noto Serif TC', serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 2.1;
+  letter-spacing: .05em;
+  color: var(--sd-body);
+}
+.sd-prose p { margin: 0 0 1.6em; text-wrap: balance; }
+.sd-prose p:last-child { margin-bottom: 0; }
+
+/* 內文引句：電腦 19px（原 18px） */
+.sd-quote {
+  max-width: 560px;
+  margin: 56px auto;
+  padding: 0 12px;
+  text-align: center;
+  font-family: 'SD Song', 'Noto Serif TC', serif;
+  font-weight: 300;
+  font-size: 19px;
+  line-height: 2;
+  letter-spacing: .09em;
+  color: var(--sd-ink);
+  text-wrap: balance;
+}
+.sd-quote::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin: 0 auto 24px;
+  background: var(--sd-apricot);
+}
+.sd-quote::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin: 24px auto 0;
+  background: var(--sd-apricot);
+}
+
+.sd-art-mid { max-width: 620px; margin: 48px auto 0; }
+
+.sd-art-foot {
+  max-width: 620px;
+  margin: 58px auto 0;
+  text-align: center;
+}
+.sd-art-sign {
+  margin: 0;
+  font-family: 'SD Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 31px;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  color: var(--sd-ink);
+}
+.sd-art-byline {
+  margin: 12px 0 0;
+  font-family: 'SD TC', 'Noto Sans TC', sans-serif;
+  font-weight: 300;
+  font-size: 12.5px;
+  letter-spacing: .16em;
+  color: var(--sd-muted);
+}
+.sd-art-endrule {
+  width: 36px;
+  height: 1px;
+  margin: 36px auto 0;
+  background: var(--sd-line);
+}
+.sd-art-navbottom {
+  max-width: 620px;
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: 'SD TC', 'Noto Sans TC', sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: .05em;
+}
+.sd-art-navbottom a { color: var(--sd-muted); text-decoration: none; }
+.sd-art-navbottom a:hover { color: var(--sd-ink); }
+
+/* ====================== 手機（≤ 640px，實測 384px） ====================== */
+
+@media (max-width: 640px) {
+  .sd-section { padding: 34px 14px 44px; }
+  .sd-journal { padding: 34px 18px 28px; border-radius: 16px; }
+
+  .sd-eyebrow { font-size: 10.5px; letter-spacing: .22em; margin-bottom: 8px; }
+  .sd-title { font-size: 36px; margin-bottom: 10px; }
+  .sd-sub { font-size: 15px; letter-spacing: .04em; }
+  .sd-tagline { font-size: 11.5px; letter-spacing: .06em; margin-top: 6px; }
+  .sd-tagline-en { font-size: 12px; margin-top: 3px; }
+
+  /* 橫幅：手機也維持單欄寬版 16:10 */
+  .sd-grid { row-gap: 44px; margin-top: 28px; }
+  .sd-photo { border-radius: 10px; }
+  .sd-meta { margin-top: 14px; font-size: 10px; letter-spacing: .10em; }
+  .sd-cardtitle { margin-top: 7px; font-size: 20px; line-height: 1.6; letter-spacing: .04em; }
+  .sd-excerpt { margin-top: 6px; font-size: 12.5px; line-height: 1.85; letter-spacing: .02em; }
+  .sd-read { margin-top: 13px; gap: 7px; font-size: 10px; letter-spacing: .24em; }
+  .sd-read-arrow { font-size: 13px; }
+
+  .sd-foot { margin-top: 36px; padding-top: 22px; }
+  .sd-more { font-size: 11px; letter-spacing: .24em; }
+  .sd-more .sd-arrow { margin-left: 8px; }
+  .sd-sign { margin-top: 12px; font-size: 16px; }
+  .sd-demo-note { font-size: 10.5px; margin-top: 12px; }
+
+  /* 專欄頁 */
+  .sd-colbar { padding: 16px 4px 0; font-size: 10px; }
+  .sd-colbar .sd-colbrand { font-size: 16px; }
+  .sd-intro { margin-top: 20px; font-size: 11.5px; line-height: 2; padding: 0 8px; }
+  .sd-filters { gap: 7px 7px; margin-top: 22px; }
+  .sd-chip { padding: 6px 12px 7px; font-size: 11px; letter-spacing: .04em; }
+  .sd-grid--column { margin-top: 26px; }
+  .sd-empty { font-size: 11.5px; margin-top: 26px; }
+
+  .sd-br-m { display: inline; }
+
+  /* 單篇內頁 */
+  .sd-article-page { padding: 22px 12px 44px; }
+  .sd-sheet { padding: 22px 20px 38px; border-radius: 16px; }
+  .sd-art-nav { font-size: 9.5px; letter-spacing: .10em; }
+  .sd-art-brand { font-size: 16px !important; }
+  .sd-art-head { margin-top: 34px; }
+  .sd-art-meta { font-size: 10px; letter-spacing: .10em; }
+  .sd-art-title { margin-top: 14px; font-size: 25px; line-height: 1.65; letter-spacing: .04em; }
+  .sd-art-lead { margin-top: 10px; font-size: 15px; }
+  .sd-art-hero { margin-top: 28px; }
+  .sd-art-cap { font-size: 11px; margin-top: 10px; }
+  /* 正文：手機 14px／行高 2.05（2026-12-22 依小公主指示；原 12.5px） */
+  .sd-prose { margin-top: 34px; font-size: 14px; line-height: 2.05; letter-spacing: .04em; }
+  /* 引句：手機 16.5px（原 15px）；太長自然折兩行並平衡行長 */
+  .sd-quote { margin: 38px auto; padding: 0 2px; font-size: 16.5px; line-height: 1.95; letter-spacing: .03em; }
+  .sd-quote::before { margin-bottom: 18px; }
+  .sd-quote::after { margin-top: 18px; }
+  .sd-art-mid { margin-top: 32px; }
+  .sd-art-foot { margin-top: 40px; }
+  .sd-art-sign { font-size: 25px; }
+  .sd-art-byline { font-size: 11px; margin-top: 9px; }
+  .sd-art-endrule { margin-top: 26px; }
+  .sd-art-navbottom { margin-top: 20px; font-size: 11.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-chip, .sd-toast, .sd-read, .sd-read-arrow { transition: none; }
+}
+
+
+/* ====================== 正式上線（2026-12-21 v1）Shopline 文字分頁外框覆蓋 ====================== */
+body.sd-diary-live { background: #F4F2EE !important; }
+body.sd-diary-live .CustomPage-text-page.container {
+  padding-left: 0 !important; padding-right: 0 !important; max-width: none !important;
+}
+body.sd-diary-live .CustomPage-title {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; margin: 0 !important;
+}
+body.sd-diary-live .CustomPage-content { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+#sd-live-root { display: block; }
+#sd-live-root img { filter: none !important; }
+#sd-live-root .sd-photo img { filter: none !important; }
+
+/* ====================== 手機左側欄入口（#MenuPanel） ====================== */
+#MenuPanel .sd-menu-li { list-style: none; padding: 0; margin: 0; }
+#MenuPanel .sd-menu-li::before { content: ""; display: block; width: 22px; height: 1px; margin: 8px auto 2px; background: rgba(78, 61, 61, .22); }
+#MenuPanel .sd-menu-li .Label { display: block; text-align: center; white-space: nowrap; padding: 12px 12px 13px; font-family: 'SD TC', system-ui, sans-serif; font-size: 15px; line-height: 1.5; letter-spacing: .04em; color: #4E3D3D; text-decoration: none; }
+#MenuPanel .sd-menu-li .Label span { display: inline !important; width: auto !important; height: auto !important; padding: 0 !important; background: none !important; }
+#MenuPanel .sd-menu-li .sd-menu-en { font-family: 'SD Serif', Georgia, serif; font-style: italic; font-weight: 500; font-size: 18px; letter-spacing: .01em; color: #3E3530; }
+#MenuPanel .sd-menu-li .sd-menu-sep { display: inline-block !important; margin: 0 4px 0 3px; font-size: 11px; color: rgba(78, 61, 61, .42); transform: translateY(-2px); }
+#MenuPanel .sd-menu-li .sd-menu-zh { font-size: 13.5px; letter-spacing: .09em; color: #4E3D3D; }
+
+/* ====================== v4（2026-12-22）橫幅版＋字級放大 高權重覆蓋（蓋過 Shopline 主題 h1/h2/h3/p/a/blockquote/nav/footer/button 規則） ====================== */
+
+#seoul-diary .sd-eyebrow,
+body.sd-diary-live #sd-live-root .sd-eyebrow {
+  margin:0 0 10px !important; padding-left:.30em !important; font-family:'SD Sans','Helvetica Neue',Arial,sans-serif !important; font-weight:500 !important; font-size:13px !important; line-height:1.4 !important; letter-spacing:.30em !important; color:#6E6159 !important; text-transform:uppercase !important;
+}
+#seoul-diary .sd-title,
+body.sd-diary-live #sd-live-root .sd-title {
+  margin:0 0 14px !important; font-family:'SD Serif',Georgia,'Times New Roman',serif !important; font-style:italic !important; font-weight:600 !important; font-size:52px !important; line-height:1.05 !important; letter-spacing:.005em !important; color:#3E3530 !important; text-transform:none !important;
+}
+#seoul-diary .sd-sub,
+body.sd-diary-live #sd-live-root .sd-sub {
+  margin:0 !important; font-family:'SD TC','Noto Sans TC','PingFang TC',sans-serif !important; font-weight:400 !important; font-size:19px !important; line-height:1.6 !important; letter-spacing:.06em !important; color:#463C36 !important; text-transform:none !important;
+}
+#seoul-diary .sd-sub .sd-nari,
+body.sd-diary-live #sd-live-root .sd-sub .sd-nari {
+  font-family:'SD Serif',Georgia,serif !important; font-style:italic !important; font-weight:600 !important; font-size:1.16em !important; letter-spacing:.02em !important;
+}
+#seoul-diary .sd-tagline,
+body.sd-diary-live #sd-live-root .sd-tagline {
+  margin:9px 0 0 !important; font-family:'SD TC','Noto Sans TC','PingFang TC',sans-serif !important; font-weight:300 !important; font-size:14.5px !important; line-height:1.6 !important; letter-spacing:.10em !important; color:#8F7D72 !important; text-transform:none !important;
+}
+#seoul-diary .sd-tagline-en,
+body.sd-diary-live #sd-live-root .sd-tagline-en {
+  margin:5px 0 0 !important; font-family:'SD Serif',Georgia,'Times New Roman',serif !important; font-style:italic !important; font-weight:400 !important; font-size:15px !important; line-height:1.5 !important; letter-spacing:.045em !important; color:#8F7D72 !important; text-transform:none !important;
+}
+#seoul-diary .sd-intro,
+body.sd-diary-live #sd-live-root .sd-intro {
+  max-width:500px !important; margin:26px auto 0 !important; text-align:center !important; font-family:'SD Song','Noto Serif TC',serif !important; font-weight:300 !important; font-size:13.5px !important; line-height:2.05 !important; letter-spacing:.06em !important; color:#6F6259 !important;
+}
+#seoul-diary .sd-meta,
+body.sd-diary-live #sd-live-root .sd-meta {
+  margin:22px 0 0 !important; font-family:'SD Sans','Helvetica Neue',Arial,sans-serif !important; font-weight:400 !important; font-size:12px !important; line-height:1.5 !important; letter-spacing:.14em !important; color:#9C8D82 !important;
+}
+#seoul-diary .sd-cat,
+body.sd-diary-live #sd-live-root .sd-cat {
+  display:block !important; margin-top:2px !important; color:#9C8D82 !important;
+}
+#seoul-diary .sd-cardtitle,
+body.sd-diary-live #sd-live-root .sd-cardtitle {
+  margin:10px 0 0 !important; font-family:'SD Song','Noto Serif TC',serif !important; font-weight:300 !important; font-size:30px !important; line-height:1.55 !important; letter-spacing:.06em !important; color:#3E3530 !important; text-transform:none !important; text-wrap:balance !important;
+}
+#seoul-diary .sd-excerpt,
+body.sd-diary-live #sd-live-root .sd-excerpt {
+  margin:10px 0 0 !important; font-family:'SD TC','Noto Sans TC','PingFang TC',sans-serif !important; font-weight:300 !important; font-size:14.5px !important; line-height:1.9 !important; letter-spacing:.04em !important; color:#6B5B52 !important; text-wrap:balance !important;
+}
+#seoul-diary .sd-read,
+body.sd-diary-live #sd-live-root .sd-read {
+  display:inline-flex !important; align-items:center !important; gap:10px !important; margin:18px 0 0 !important; padding-left:.28em !important; font-family:'SD Sans','Helvetica Neue',Arial,sans-serif !important; font-weight:500 !important; font-size:11px !important; line-height:1.5 !important; letter-spacing:.28em !important; color:#8F7D72 !important; text-transform:uppercase !important;
+}
+#seoul-diary .sd-read-arrow,
+body.sd-diary-live #sd-live-root .sd-read-arrow {
+  display:inline-block !important; font-family:'SD Serif',Georgia,serif !important; font-size:16px !important; line-height:1 !important; letter-spacing:0 !important; color:#7A2E34 !important;
+}
+#seoul-diary .sd-more,
+body.sd-diary-live #sd-live-root .sd-more {
+  display:inline-block !important; padding:6px 10px !important; font-family:'SD Sans','Helvetica Neue',Arial,sans-serif !important; font-weight:400 !important; font-size:12px !important; line-height:1.5 !important; letter-spacing:.28em !important; color:#3E3530 !important; text-decoration:none !important; text-transform:uppercase !important;
+}
+#seoul-diary .sd-more .sd-arrow,
+body.sd-diary-live #sd-live-root .sd-more .sd-arrow {
+  display:inline-block !important; margin-left:10px !important; font-family:'SD Serif',Georgia,serif !important; font-size:1.5em !important; line-height:1 !important; letter-spacing:0 !important; color:#7A2E34 !important; transform:translateY(2px) !important;
+}
+#seoul-diary .sd-colbar,
+body.sd-diary-live #sd-live-root .sd-colbar {
+  max-width:1040px !important; margin:0 auto !important; padding:22px 6px 0 !important; display:flex !important; align-items:center !important; justify-content:space-between !important; font-family:'SD Sans','Helvetica Neue',Arial,sans-serif !important; font-size:11px !important; letter-spacing:.18em !important; text-transform:uppercase !important; color:#8F7D72 !important;
+}
+#seoul-diary .sd-colbar a,
+body.sd-diary-live #sd-live-root .sd-colbar a {
+  color:#8F7D72 !important; text-decoration:none !important; font-size:inherit !important; letter-spacing:inherit !important;
+}
+#seoul-diary .sd-colbar .sd-colbrand,
+body.sd-diary-live #sd-live-root .sd-colbar .sd-colbrand {
+  font-family:'SD Serif',Georgia,serif !important; font-style:italic !important; font-size:18px !important; letter-spacing:.02em !important; text-transform:none !important; color:#3E3530 !important;
+}
+#seoul-diary .sd-empty,
+body.sd-diary-live #sd-live-root .sd-empty {
+  margin:36px auto 6px !important; text-align:center !important; font-family:'SD Song','Noto Serif TC',serif !important; font-weight:300 !important; font-size:13.5px !important; line-height:2.05 !important; letter-spacing:.06em !important; color:#8F7D72 !important;
+}
+#seoul-diary .sd-article-page,
+body.sd-diary-live #sd-live-root .sd-article-page {
+  padding:44px 24px 64px !important;
+}
+#seoul-diary .sd-sheet,
+body.sd-diary-live #sd-live-root .sd-sheet {
+  max-width:920px !important; margin:0 auto !important; background:#FFFDFB !important; border:1px solid #E7DDD3 !important; border-radius:20px !important; padding:34px 76px 58px !important;
+}
+#seoul-diary .sd-art-nav,
+body.sd-diary-live #sd-live-root .sd-art-nav {
+  display:flex !important; align-items:center !important; justify-content:space-between !important; gap:14px !important; font-family:'SD Sans','Helvetica Neue',Arial,sans-serif !important; font-size:11px !important; letter-spacing:.16em !important; text-transform:uppercase !important; color:#8F7D72 !important;
+}
+#seoul-diary .sd-art-nav a,
+body.sd-diary-live #sd-live-root .sd-art-nav a {
+  font-family:'SD Sans','Helvetica Neue',Arial,sans-serif !important; font-size:11px !important; font-weight:400 !important; letter-spacing:.16em !important; color:#8F7D72 !important; text-decoration:none !important;
+}
+#seoul-diary .sd-art-nav a.sd-art-brand,
+body.sd-diary-live #sd-live-root .sd-art-nav a.sd-art-brand {
+  font-family:'SD Serif',Georgia,serif !important; font-style:italic !important; font-weight:500 !important; font-size:19px !important; letter-spacing:.02em !important; text-transform:none !important; color:#3E3530 !important;
+}
+#seoul-diary .sd-art-head,
+body.sd-diary-live #sd-live-root .sd-art-head {
+  max-width:660px !important; margin:48px auto 0 !important; text-align:center !important;
+}
+#seoul-diary .sd-art-meta,
+body.sd-diary-live #sd-live-root .sd-art-meta {
+  margin:0 !important; font-family:'SD Sans','Helvetica Neue',Arial,sans-serif !important; font-weight:400 !important; font-size:12px !important; letter-spacing:.16em !important; color:#9C8D82 !important; text-transform:uppercase !important;
+}
+#seoul-diary .sd-art-title,
+body.sd-diary-live #sd-live-root .sd-art-title {
+  margin:20px 0 0 !important; font-family:'SD Song','Noto Serif TC',serif !important; font-weight:300 !important; font-size:36px !important; line-height:1.6 !important; letter-spacing:.06em !important; color:#3E3530 !important; text-wrap:balance !important;
+}
+#seoul-diary .sd-art-lead,
+body.sd-diary-live #sd-live-root .sd-art-lead {
+  margin:14px 0 0 !important; font-family:'SD Song','Noto Serif TC',serif !important; font-weight:300 !important; font-size:17px !important; line-height:1.95 !important; letter-spacing:.07em !important; color:#8F7D72 !important;
+}
+#seoul-diary .sd-art-hero,
+body.sd-diary-live #sd-live-root .sd-art-hero {
+  max-width:500px !important; margin:44px auto 0 !important;
+}
+#seoul-diary .sd-art-hero img,
+body.sd-diary-live #sd-live-root .sd-art-hero img,
+#seoul-diary .sd-art-mid img,
+body.sd-diary-live #sd-live-root .sd-art-mid img,
+#seoul-diary .sd-art-wide img,
+body.sd-diary-live #sd-live-root .sd-art-wide img {
+  display:block !important; width:100% !important; height:auto !important; border-radius:12px !important; border:0 !important;
+}
+#seoul-diary .sd-art-cap,
+body.sd-diary-live #sd-live-root .sd-art-cap {
+  margin:13px 0 0 !important; text-align:center !important; font-family:'SD TC','Noto Sans TC',sans-serif !important; font-weight:300 !important; font-size:12.5px !important; line-height:1.7 !important; letter-spacing:.06em !important; color:#9C8D82 !important;
+}
+#seoul-diary .sd-prose,
+body.sd-diary-live #sd-live-root .sd-prose {
+  max-width:520px !important; margin:54px auto 0 !important; text-align:center !important; font-family:'SD Song','Noto Serif TC',serif !important; font-weight:300 !important; font-size:16px !important; line-height:2.1 !important; letter-spacing:.05em !important; color:#4E433C !important;
+}
+#seoul-diary .sd-prose p,
+body.sd-diary-live #sd-live-root .sd-prose p {
+  font-family:'SD Song','Noto Serif TC',serif !important; font-weight:300 !important; font-size:inherit !important; line-height:inherit !important; letter-spacing:inherit !important; margin:0 0 1.6em !important; padding:0 !important; color:inherit !important; text-align:center !important; text-wrap:balance !important;
+}
+#seoul-diary .sd-quote,
+body.sd-diary-live #sd-live-root .sd-quote {
+  background:transparent !important; border:0 !important; border-left:0 !important; padding:0 12px !important; margin:56px auto !important; max-width:560px !important; font-family:'SD Song','Noto Serif TC',serif !important; font-weight:300 !important; font-style:normal !important; font-size:19px !important; line-height:2 !important; letter-spacing:.09em !important; color:#3E3530 !important; text-align:center !important; quotes:none !important; text-wrap:balance !important;
+}
+#seoul-diary .sd-quote::before,
+body.sd-diary-live #sd-live-root .sd-quote::before {
+  content:"" !important; display:block !important; width:28px !important; height:1px !important; margin:0 auto 24px !important; background:#D9BCB0 !important;
+}
+#seoul-diary .sd-quote::after,
+body.sd-diary-live #sd-live-root .sd-quote::after {
+  content:"" !important; display:block !important; width:28px !important; height:1px !important; margin:24px auto 0 !important; background:#D9BCB0 !important;
+}
+#seoul-diary .sd-br-m,
+body.sd-diary-live #sd-live-root .sd-br-m {
+  display:none !important;
+}
+#seoul-diary .sd-art-mid,
+body.sd-diary-live #sd-live-root .sd-art-mid {
+  max-width:620px !important; margin:48px auto 0 !important;
+}
+#seoul-diary .sd-art-foot,
+body.sd-diary-live #sd-live-root .sd-art-foot {
+  background:transparent !important; background-color:transparent !important; border:0 !important; padding:0 !important; margin:58px auto 0 !important; max-width:620px !important; text-align:center !important;
+}
+#seoul-diary .sd-art-sign,
+body.sd-diary-live #sd-live-root .sd-art-sign {
+  margin:0 !important; font-family:'SD Serif',Georgia,serif !important; font-style:italic !important; font-weight:500 !important; font-size:31px !important; line-height:1.4 !important; letter-spacing:.02em !important; color:#3E3530 !important;
+}
+#seoul-diary .sd-art-byline,
+body.sd-diary-live #sd-live-root .sd-art-byline {
+  margin:12px 0 0 !important; font-family:'SD TC','Noto Sans TC',sans-serif !important; font-weight:300 !important; font-size:12.5px !important; letter-spacing:.16em !important; color:#8F7D72 !important;
+}
+#seoul-diary .sd-art-endrule,
+body.sd-diary-live #sd-live-root .sd-art-endrule {
+  width:36px !important; height:1px !important; margin:36px auto 0 !important; background:#E7DDD3 !important;
+}
+#seoul-diary .sd-art-navbottom,
+body.sd-diary-live #sd-live-root .sd-art-navbottom {
+  max-width:620px !important; margin:28px auto 0 !important; display:flex !important; justify-content:space-between !important; gap:16px !important; font-family:'SD TC','Noto Sans TC',sans-serif !important; font-weight:300 !important; font-size:13px !important; letter-spacing:.05em !important;
+}
+#seoul-diary .sd-art-navbottom a,
+body.sd-diary-live #sd-live-root .sd-art-navbottom a {
+  font-family:'SD TC','Noto Sans TC','PingFang TC',sans-serif !important; font-weight:300 !important; font-size:13px !important; line-height:1.5 !important; letter-spacing:.05em !important; color:#8F7D72 !important; text-decoration:none !important;
+}
+#seoul-diary .sd-chip,
+body.sd-diary-live #sd-live-root .sd-chip {
+  font-family:'SD TC','Noto Sans TC',sans-serif !important; font-weight:300 !important; font-size:12.5px !important; letter-spacing:.08em !important;
+}
+@media (max-width: 640px) {
+  #seoul-diary .sd-eyebrow,
+  body.sd-diary-live #sd-live-root .sd-eyebrow {
+    font-size:10.5px !important; letter-spacing:.22em !important; margin-bottom:8px !important;
+  }
+  #seoul-diary .sd-title,
+  body.sd-diary-live #sd-live-root .sd-title {
+    font-size:36px !important; margin-bottom:10px !important;
+  }
+  #seoul-diary .sd-sub,
+  body.sd-diary-live #sd-live-root .sd-sub {
+    font-size:15px !important; letter-spacing:.04em !important;
+  }
+  #seoul-diary .sd-tagline,
+  body.sd-diary-live #sd-live-root .sd-tagline {
+    font-size:11.5px !important; letter-spacing:.06em !important; margin-top:6px !important;
+  }
+  #seoul-diary .sd-tagline-en,
+  body.sd-diary-live #sd-live-root .sd-tagline-en {
+    font-size:12px !important; margin-top:3px !important;
+  }
+  #seoul-diary .sd-intro,
+  body.sd-diary-live #sd-live-root .sd-intro {
+    margin-top:20px !important; font-size:11.5px !important; line-height:2 !important; padding:0 8px !important;
+  }
+  #seoul-diary .sd-meta,
+  body.sd-diary-live #sd-live-root .sd-meta {
+    margin-top:14px !important; font-size:10px !important; letter-spacing:.10em !important;
+  }
+  #seoul-diary .sd-cardtitle,
+  body.sd-diary-live #sd-live-root .sd-cardtitle {
+    margin-top:7px !important; font-size:20px !important; line-height:1.6 !important; letter-spacing:.04em !important;
+  }
+  #seoul-diary .sd-excerpt,
+  body.sd-diary-live #sd-live-root .sd-excerpt {
+    margin-top:6px !important; font-size:12.5px !important; line-height:1.85 !important; letter-spacing:.02em !important;
+  }
+  #seoul-diary .sd-read,
+  body.sd-diary-live #sd-live-root .sd-read {
+    margin-top:13px !important; gap:7px !important; font-size:10px !important; letter-spacing:.24em !important;
+  }
+  #seoul-diary .sd-read-arrow,
+  body.sd-diary-live #sd-live-root .sd-read-arrow {
+    font-size:13px !important;
+  }
+  #seoul-diary .sd-more,
+  body.sd-diary-live #sd-live-root .sd-more {
+    font-size:11px !important; letter-spacing:.24em !important;
+  }
+  #seoul-diary .sd-more .sd-arrow,
+  body.sd-diary-live #sd-live-root .sd-more .sd-arrow {
+    margin-left:8px !important;
+  }
+  #seoul-diary .sd-colbar,
+  body.sd-diary-live #sd-live-root .sd-colbar {
+    padding:16px 4px 0 !important; font-size:10px !important;
+  }
+  #seoul-diary .sd-colbar .sd-colbrand,
+  body.sd-diary-live #sd-live-root .sd-colbar .sd-colbrand {
+    font-size:16px !important;
+  }
+  #seoul-diary .sd-empty,
+  body.sd-diary-live #sd-live-root .sd-empty {
+    font-size:11.5px !important; margin-top:26px !important;
+  }
+  #seoul-diary .sd-article-page,
+  body.sd-diary-live #sd-live-root .sd-article-page {
+    padding:22px 12px 44px !important;
+  }
+  #seoul-diary .sd-sheet,
+  body.sd-diary-live #sd-live-root .sd-sheet {
+    padding:22px 20px 38px !important; border-radius:16px !important;
+  }
+  #seoul-diary .sd-art-nav,
+  body.sd-diary-live #sd-live-root .sd-art-nav {
+    font-size:9.5px !important; letter-spacing:.10em !important;
+  }
+  #seoul-diary .sd-art-nav a,
+  body.sd-diary-live #sd-live-root .sd-art-nav a {
+    font-size:9.5px !important; letter-spacing:.10em !important;
+  }
+  #seoul-diary .sd-art-nav a.sd-art-brand,
+  body.sd-diary-live #sd-live-root .sd-art-nav a.sd-art-brand {
+    font-size:16px !important;
+  }
+  #seoul-diary .sd-art-head,
+  body.sd-diary-live #sd-live-root .sd-art-head {
+    margin-top:34px !important;
+  }
+  #seoul-diary .sd-art-meta,
+  body.sd-diary-live #sd-live-root .sd-art-meta {
+    font-size:10px !important; letter-spacing:.10em !important;
+  }
+  #seoul-diary .sd-art-title,
+  body.sd-diary-live #sd-live-root .sd-art-title {
+    margin-top:14px !important; font-size:25px !important; line-height:1.65 !important; letter-spacing:.04em !important;
+  }
+  #seoul-diary .sd-art-lead,
+  body.sd-diary-live #sd-live-root .sd-art-lead {
+    margin-top:10px !important; font-size:15px !important;
+  }
+  #seoul-diary .sd-art-hero,
+  body.sd-diary-live #sd-live-root .sd-art-hero {
+    margin-top:28px !important;
+  }
+  #seoul-diary .sd-art-cap,
+  body.sd-diary-live #sd-live-root .sd-art-cap {
+    font-size:11px !important; margin-top:10px !important;
+  }
+  #seoul-diary .sd-prose,
+  body.sd-diary-live #sd-live-root .sd-prose {
+    margin-top:34px !important; font-size:14px !important; line-height:2.05 !important; letter-spacing:.04em !important;
+  }
+  #seoul-diary .sd-quote,
+  body.sd-diary-live #sd-live-root .sd-quote {
+    margin:38px auto !important; padding:0 2px !important; font-size:16.5px !important; line-height:1.95 !important; letter-spacing:.03em !important;
+  }
+  #seoul-diary .sd-quote::before,
+  body.sd-diary-live #sd-live-root .sd-quote::before {
+    margin-bottom:18px !important;
+  }
+  #seoul-diary .sd-quote::after,
+  body.sd-diary-live #sd-live-root .sd-quote::after {
+    margin-top:18px !important;
+  }
+  #seoul-diary .sd-br-m,
+  body.sd-diary-live #sd-live-root .sd-br-m {
+    display:inline !important;
+  }
+  #seoul-diary .sd-art-mid,
+  body.sd-diary-live #sd-live-root .sd-art-mid {
+    margin-top:32px !important;
+  }
+  #seoul-diary .sd-art-foot,
+  body.sd-diary-live #sd-live-root .sd-art-foot {
+    margin-top:40px !important;
+  }
+  #seoul-diary .sd-art-sign,
+  body.sd-diary-live #sd-live-root .sd-art-sign {
+    font-size:25px !important;
+  }
+  #seoul-diary .sd-art-byline,
+  body.sd-diary-live #sd-live-root .sd-art-byline {
+    font-size:11px !important; margin-top:9px !important;
+  }
+  #seoul-diary .sd-art-endrule,
+  body.sd-diary-live #sd-live-root .sd-art-endrule {
+    margin-top:26px !important;
+  }
+  #seoul-diary .sd-art-navbottom,
+  body.sd-diary-live #sd-live-root .sd-art-navbottom {
+    margin-top:20px !important; font-size:11.5px !important;
+  }
+  #seoul-diary .sd-art-navbottom a,
+  body.sd-diary-live #sd-live-root .sd-art-navbottom a {
+    font-size:11.5px !important;
+  }
+  #seoul-diary .sd-chip,
+  body.sd-diary-live #sd-live-root .sd-chip {
+    padding:6px 12px 7px !important; font-size:11px !important; letter-spacing:.04em !important;
+  }
+}
+
+#seoul-diary .sd-sign, body.sd-diary-live #sd-live-root .sd-sign { margin: 16px 0 0; }
+@media (max-width: 640px) {
+  #seoul-diary .sd-sign, body.sd-diary-live #sd-live-root .sd-sign { margin-top: 12px; }
+}
+
+
+#seoul-diary .sd-card { display: block; color: inherit; text-decoration: none; text-align: center; }
+body.sd-diary-live #sd-live-root .sd-card { display: block; color: inherit; text-decoration: none; text-align: center; }
+body.sd-diary-live #sd-live-root .sd-card[hidden] { display: none !important; }
