@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Roaming 電腦版頂部導覽列 — 單排 7 大主項＋滑過展開下拉（GTM v52, 2026-12-22）
+   · 只在 @media (min-width: 1024px) 生效（Shopline 桌機 header 本身 >=1200px 才顯示）
+   · 只作用在 .header--desktop 內；手機版 #MenuPanel 側欄 15 項完全不動
+   · 零紅字：深咖 #4E3D3D、淺咖 #8F7D72、暖白 #FAF8F5
+   ========================================================================== */
+
+.rm-dnav { display: none; }
+
+@media (min-width: 1024px) {
+
+  /* 收起原本的 14 項平鋪（只在 JS 已建好新選單時） */
+  html.rm-dnav-on .header--desktop .navigation-menu-top-layer { display: none !important; }
+
+  html.rm-dnav-on .header--desktop .navigation-menu {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    flex-grow: 1 !important;
+  }
+
+  html.rm-dnav-on .header--desktop .rm-dnav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 52px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    list-style: none !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    z-index: 60 !important;
+  }
+
+  html.rm-dnav-on .header--desktop .rm-dnav__item {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    height: 52px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    list-style: none !important;
+  }
+
+  html.rm-dnav-on .header--desktop .rm-dnav__link {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    height: 52px !important;
+    padding: 0 19px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: 'Noto Serif TC', 'Noto Serif', 'Songti TC', serif !important;
+    font-weight: 400 !important;
+    font-size: 13px !important;
+    line-height: 1 !important;
+    letter-spacing: .14em !important;
+    color: #4E3D3D !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    position: relative !important;
+    transition: color .18s ease !important;
+  }
+
+  html.rm-dnav-on .header--desktop .rm-dnav__link::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 14px !important;
+    width: 0 !important;
+    height: 1px !important;
+    background: #8F7D72 !important;
+    transform: translateX(-50%) !important;
+    transition: width .22s ease !important;
+    pointer-events: none !important;
+  }
+
+  html.rm-dnav-on .header--desktop .rm-dnav__item:hover > .rm-dnav__link,
+  html.rm-dnav-on .header--desktop .rm-dnav__item.is-open > .rm-dnav__link,
+  html.rm-dnav-on .header--desktop .rm-dnav__item:focus-within > .rm-dnav__link {
+    color: #8F7D72 !important;
+  }
+
+  html.rm-dnav-on .header--desktop .rm-dnav__item:hover > .rm-dnav__link::after,
+  html.rm-dnav-on .header--desktop .rm-dnav__item.is-open > .rm-dnav__link::after,
+  html.rm-dnav-on .header--desktop .rm-dnav__item:focus-within > .rm-dnav__link::after {
+    width: calc(100% - 38px) !important;
+  }
+
+  /* 小下拉箭頭（純 CSS 折角，不依賴字型） */
+  html.rm-dnav-on .header--desktop .rm-dnav__chev {
+    display: inline-block !important;
+    width: 5px !important;
+    height: 5px !important;
+    margin-top: -3px !important;
+    border-right: 1px solid currentColor !important;
+    border-bottom: 1px solid currentColor !important;
+    transform: rotate(45deg) !important;
+    opacity: .55 !important;
+    transition: transform .18s ease, opacity .18s ease !important;
+    pointer-events: none !important;
+  }
+
+  html.rm-dnav-on .header--desktop .rm-dnav__item:hover > .rm-dnav__link .rm-dnav__chev,
+  html.rm-dnav-on .header--desktop .rm-dnav__item.is-open > .rm-dnav__link .rm-dnav__chev,
+  html.rm-dnav-on .header--desktop .rm-dnav__item:focus-within > .rm-dnav__link .rm-dnav__chev {
+    transform: rotate(-135deg) translate(-2px, -2px) !important;
+    opacity: .8 !important;
+  }
+
+  /* 下拉面板：暖白底、細字、微圓角、淡淡陰影 */
+  html.rm-dnav-on .header--desktop .rm-dnav__panel {
+    position: absolute !important;
+    top: 100% !important;
+    left: 50% !important;
+    min-width: 196px !important;
+    margin: 0 !important;
+    padding: 10px 8px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    background: #FAF8F5 !important;
+    border: 1px solid rgba(78, 61, 61, .09) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 16px 36px rgba(62, 53, 48, .12) !important;
+    list-style: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate(-50%, 6px) !important;
+    transition: opacity .16s ease, transform .16s ease, visibility .16s ease !important;
+    z-index: 999 !important;
+  }
+
+  /* 滑鼠由主項移到面板時的緩衝區，避免一離開就關 */
+  html.rm-dnav-on .header--desktop .rm-dnav__panel::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: -12px !important;
+    height: 12px !important;
+  }
+
+  html.rm-dnav-on .header--desktop .rm-dnav__item:hover > .rm-dnav__panel,
+  html.rm-dnav-on .header--desktop .rm-dnav__item.is-open > .rm-dnav__panel,
+  html.rm-dnav-on .header--desktop .rm-dnav__item:focus-within > .rm-dnav__panel {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translate(-50%, 0) !important;
+  }
+
+  html.rm-dnav-on .header--desktop .rm-dnav__sub {
+    display: block !important;
+    padding: 9px 14px !important;
+    margin: 0 !important;
+    border-radius: 8px !important;
+    font-family: 'Noto Serif TC', 'Noto Serif', 'Songti TC', serif !important;
+    font-weight: 400 !important;
+    font-size: 12.5px !important;
+    line-height: 1.5 !important;
+    letter-spacing: .06em !important;
+    color: #6B5B52 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    background: transparent !important;
+    transition: color .15s ease, background .15s ease !important;
+  }
+
+  html.rm-dnav-on .header--desktop .rm-dnav__sub:hover,
+  html.rm-dnav-on .header--desktop .rm-dnav__sub:focus-visible {
+    color: #3E3530 !important;
+    background: #F1EBE2 !important;
+    outline: none !important;
+  }
+
+  /* 1280px 上下稍收一點間距，保證單排不折行 */
+  @media (max-width: 1360px) {
+    html.rm-dnav-on .header--desktop .rm-dnav__link {
+      padding: 0 13px !important;
+      font-size: 12.5px !important;
+      letter-spacing: .12em !important;
+    }
+  }
+}
