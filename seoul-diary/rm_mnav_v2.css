@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Roaming 手機版側欄 — 7 大主項＋點擊展開摺疊子選單（GTM v54, 2026-12-22）
+   · 只在 @media (max-width: 1023.98px) 生效；桌機版 .header--desktop / #rm-dnav 完全不動
+   · 非破壞式：不刪 Shopline 原 15 項選單，只以 html.rm-mnav-on 隱藏原 .MenuPanel-mainMenu
+     （含 sd_live_v8.js 追加的 .sd-menu-li），會員／註冊／訊息區完全不動
+   · v54（基於 v1）：Shopline 主題外掛的 `.sidr ul li a, .sidr ul li span`
+     （color:#8B91A0、font-size:16px、text-transform:capitalize）與全域 `*`
+     font-family 會直接命中主項內的 <span class="rm-mnav__label"> 與 <span class="rm-mnav__ico">，
+     導致 v53 主項文字實際套到淺灰無襯線字（只有外層 <a>/<button> 是深咖襯線）。
+     本版把字體／字色／字級／字距／大小寫／裝飾線直接以高優先權選擇器 plus !important
+     補到 <a class="rm-mnav__link">、<button class="rm-mnav__link"> 與其 .rm-mnav__label，
+     並把右側 + / − 圖示改成柔咖 #6B5B52（不再 inherit 展開態的淺咖）。
+   · 視覺：暖白 #FAF8F5、Noto Serif TC 400、深咖 #4E3D3D、
+     展開／點擊淺咖 #8F7D72、細分隔線、柔和 + / − 切換、零灰底框、零紅字
+   ========================================================================== */
+
+.rm-mnav { display: none; }
+
+@media (max-width: 1023.98px) {
+
+  html.rm-mnav-on #MenuPanel {
+    background: #FAF8F5 !important;
+  }
+
+  /* 收起原本 15 項平鋪（只在 JS 已建好新選單時） */
+  html.rm-mnav-on #MenuPanel .MenuPanel-mainMenu {
+    display: none !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 4px 0 14px !important;
+    list-style: none !important;
+    background: #FAF8F5 !important;
+    box-sizing: border-box !important;
+    font-family: 'Noto Serif TC', 'Noto Serif', 'Songti TC', serif !important;
+    color: #4E3D3D !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__item {
+    display: block !important;
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(78, 61, 61, .10) !important;
+    box-sizing: border-box !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__item:first-child {
+    border-top: 1px solid rgba(78, 61, 61, .10) !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__item:last-child {
+    border-bottom: 0 !important;
+  }
+
+  /* 主項 <a> 直連與 <button> 摺疊鈕：高優先權覆蓋 .sidr ul li a / .sidr ul li button 與主題 * 字體 */
+  html.rm-mnav-on #MenuPanel #rm-mnav a.rm-mnav__link,
+  html.rm-mnav-on #MenuPanel #rm-mnav button.rm-mnav__link,
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 24px 0 28px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: 'Noto Serif TC', 'Noto Serif', 'Songti TC', serif !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-size: 14.5px !important;
+    line-height: 1.35 !important;
+    letter-spacing: .1em !important;
+    color: #4E3D3D !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    text-align: left !important;
+    text-shadow: none !important;
+    white-space: normal !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    transition: color .18s ease !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  /* 主項文字 span：主題 `.sidr ul li span` 會直接給 #8B91A0／16px／capitalize，這裡全部蓋回深咖襯線 */
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__link .rm-mnav__label,
+  html.rm-mnav-on #MenuPanel #rm-mnav a.rm-mnav__link > span.rm-mnav__label,
+  html.rm-mnav-on #MenuPanel #rm-mnav button.rm-mnav__link > span.rm-mnav__label {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    font-family: 'Noto Serif TC', 'Noto Serif', 'Songti TC', serif !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-size: 14.5px !important;
+    line-height: 1.35 !important;
+    letter-spacing: .1em !important;
+    color: #4E3D3D !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    text-align: left !important;
+    text-shadow: none !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__link:active,
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__item.is-open > .rm-mnav__link {
+    color: #8F7D72 !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__link:active .rm-mnav__label,
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__item.is-open > .rm-mnav__link .rm-mnav__label {
+    color: #8F7D72 !important;
+  }
+
+  /* 柔和 + / − 切換圖示（純 CSS 細線，不依賴字型；柔咖 #6B5B52） */
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__ico,
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__link .rm-mnav__ico {
+    position: relative !important;
+    display: inline-block !important;
+    flex: 0 0 11px !important;
+    width: 11px !important;
+    height: 11px !important;
+    min-width: 11px !important;
+    margin: 0 0 0 14px !important;
+    padding: 0 !important;
+    color: #6B5B52 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    pointer-events: none !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__ico::before,
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__ico::after {
+    content: "" !important;
+    position: absolute !important;
+    background: #6B5B52 !important;
+    opacity: 1 !important;
+    transition: transform .24s ease, opacity .24s ease !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__ico::before {
+    left: 0 !important;
+    top: 5px !important;
+    width: 11px !important;
+    height: 1px !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__ico::after {
+    left: 5px !important;
+    top: 0 !important;
+    width: 1px !important;
+    height: 11px !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__item.is-open > .rm-mnav__link .rm-mnav__ico::after {
+    transform: scaleY(0) !important;
+    opacity: 0 !important;
+  }
+
+  /* 摺疊子選單：高度由 JS 量 scrollHeight 後柔順展開 */
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__panel {
+    display: block !important;
+    max-height: 0;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    visibility: hidden;
+    transition: max-height .3s ease, visibility 0s linear .3s;
+    box-sizing: border-box !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__item.is-open > .rm-mnav__panel {
+    visibility: visible;
+    transition: max-height .3s ease, visibility 0s linear 0s;
+  }
+
+  /* 子項：暖白底不壓色塊、細字淺咖、縮排與寬留白 */
+  html.rm-mnav-on #MenuPanel #rm-mnav a.rm-mnav__sub,
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__sub {
+    display: block !important;
+    margin: 0 !important;
+    padding: 11px 26px 11px 46px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    font-family: 'Noto Serif TC', 'Noto Serif', 'Songti TC', serif !important;
+    font-weight: 400 !important;
+    font-size: 13.5px !important;
+    line-height: 1.5 !important;
+    letter-spacing: .06em !important;
+    color: #6B5B52 !important;
+    text-decoration: none !important;
+    text-transform: none !important;
+    white-space: normal !important;
+    box-sizing: border-box !important;
+    transition: color .15s ease, background .15s ease !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__sub:first-child {
+    padding-top: 6px !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__sub:last-child {
+    padding-bottom: 20px !important;
+  }
+
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__sub:active,
+  html.rm-mnav-on #MenuPanel #rm-mnav .rm-mnav__sub:hover {
+    color: #3E3530 !important;
+    background: #F1EBE2 !important;
+  }
+
+  /* 下方帳戶區的頁籤線與新底色協調 */
+  html.rm-mnav-on #MenuPanel .MenuPanel-section-header {
+    border-top-color: rgba(78, 61, 61, .10) !important;
+  }
+}
